@@ -1047,3 +1047,7 @@ body.pv-open .secpill,body.pv-open .level,body.pv-open .instruments,body.pv-open
 .instruments,.level{z-index:70}
 .instruments{transition:opacity .6s,color .5s}
 .instruments.on-dark{color:var(--paper)}
+/* always light: tells Chrome / Samsung Internet / Safari not to auto-darken the page,
+   and keeps form controls and scrollbars light even when the phone is in dark mode */
+:root{color-scheme:only light}
+html{forced-color-adjust:none}
