@@ -336,7 +336,7 @@
     const p = reduce ? .75 : clamp(-r.top / Math.max(1, r.height - vh));
     const pre = clamp(r.top / vh);                       // still arriving → blurred, like the home page
     // 1 · letters come into focus · 2 · the O stretches into a pill that holds the text — APPR and CHE always stay in view
-    const e0 = smooth(0, .1, p), eA = smooth(.08, .55, p), eT = smooth(.45, .65, p), ex = smooth(.9, 1, p);
+    const e0 = smooth(0, .1, p), eA = smooth(.08, .55, p), eT = smooth(.45, .65, p), ex = smooth(.84, .98, p);
     const W = apPin.clientWidth, H = apPin.clientHeight, phone = W < 720;
     // the lettering never changes size — only the O grows and pushes APPR left, CHE right
     const fs = phone ? W * .085 : Math.min(W * .068, 112);
@@ -375,12 +375,12 @@
     }
     apTxt.style.transform = `translate3d(${xO + (wO - tw) / 2}px, ${cy - apTxt.offsetHeight / 2}px, 0)`;
     apTxt.style.opacity = eT * (1 - ex);
-    apTxt.style.filter = `blur(${((1 - eT) * 8 + ex * 10).toFixed(1)}px)`;
-    const apA = pre * 1.5 + (1 - e0) * .35 + ex * 1.5;
-    apDOF.forEach(d => d.set(apA, .5 - pre * 1.6 + ex * 1.9));
-    const blur = pre * 14 + ex * 12;
+    apTxt.style.filter = `blur(${((1 - eT) * 8 + ex * 3).toFixed(1)}px)`;
+    const apA = pre * 1.5 + (1 - e0) * .35 + ex * .35;
+    apDOF.forEach(d => d.set(apA, .5 - pre * 1.6 + ex * .6));
+    const blur = pre * 14 + ex * 3;
     apO.style.filter = blur > .2 ? `blur(${blur.toFixed(1)}px)` : 'none';
-    apWord.style.opacity = 1 - pre * .6 - ex * .5;
+    apWord.style.opacity = Math.max(0, 1 - pre * .6 - ex);   // leaving: a clean fade, only a touch of blur
     apHint.style.opacity = 1 - smooth(.04, .16, p);
     apLabel.style.opacity = 1 - ex;
   }
@@ -401,15 +401,24 @@
   body.appendChild(seam);
   const bounds = $$('main > *').slice(1);
   const calqueFix = $('.calque--fixed'), instrEl = $('.instruments'), contactEl = $('#contact');
+  // the boundary softens only while the page is moving, and is fully sharp again ~0.3 s after scrolling stops
+  let seamNear = 0, seamAmt = 0, seamLastY = scrollY, seamShown = -1;
+  function seamTick() {
+    const y = scrollY, dy = Math.abs(y - seamLastY); seamLastY = y;
+    const want = Math.min(1, dy / 28);
+    seamAmt = lerp(seamAmt, want, want > seamAmt ? .35 : .14);
+    if (seamAmt < .02) seamAmt = 0;
+    const b = +(seamAmt * seamNear * 9).toFixed(1);
+    if (b !== seamShown) { seamShown = b; seam.style.setProperty('--sb', b + 'px'); }
+  }
   function updateSeams(y) {
     let best = null, bd = 1e9;
     bounds.forEach(b => { const t = b.getBoundingClientRect().top; const d = Math.abs(t - vh * .5); if (t > -vh * .25 && t < vh * 1.25 && d < bd) { bd = d; best = t; } });
     if (best === null || reduce) { seam.style.opacity = 0; }
     else {
       const k = clamp(1 - Math.abs(best - vh * .5) / (vh * .75));
-      const e = k * k * (3 - 2 * k);
+      seamNear = k * k * (3 - 2 * k);              // strength comes from scroll speed (see seamTick) — never blurs at rest
       seam.style.opacity = 1;
-      seam.style.setProperty('--sb', (e * 16).toFixed(1) + 'px');
       seam.style.transform = `translate3d(0, ${(best - seam.offsetHeight / 2).toFixed(1)}px, 0)`;
     }
     // the shared tracing-paper background fades once the presentation has been read
@@ -790,6 +799,7 @@
   }
   function loop() {
     homeFocus(performance.now());
+    if (!reduce) seamTick();
     // cursor
     if (fine && !reduce) {
       ring.x = lerp(ring.x, mouse.x, .18); ring.y = lerp(ring.y, mouse.y, .18);

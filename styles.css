@@ -1051,3 +1051,17 @@ body.pv-open .secpill,body.pv-open .level,body.pv-open .instruments,body.pv-open
    and keeps form controls and scrollbars light even when the phone is in dark mode */
 :root{color-scheme:only light}
 html{forced-color-adjust:none}
+
+/* =========================================================
+   Light mode that survives phone "night mode" filters
+   (Samsung Internet, Mi Browser, Opera… darken CSS colours & gradients but leave photos alone,
+    so the large light surfaces are painted with real images)
+   ========================================================= */
+body{background:#f1ece3 url("assets/img/paper.jpg") repeat}
+body.theme-dark{background:var(--night)}
+.pview{background:#f1ece3 url("assets/img/paper.jpg") repeat}
+body.theme-dark .pview{background:var(--night)}
+/* the drifting tracing paper behind home + presentation: one pre-rendered picture instead of CSS blobs */
+.calque--fixed{background:#f1ece3 url("assets/img/calque.jpg") center / cover no-repeat;animation:calqdrift 30s ease-in-out infinite alternate}
+.calque--fixed i,.calque--fixed::after{display:none}
+@keyframes calqdrift{0%{transform:scale(1.04) translate3d(0,0,0)}50%{transform:scale(1.12) translate3d(-2%,1.5%,0)}100%{transform:scale(1.06) translate3d(2%,-1.5%,0)}}
