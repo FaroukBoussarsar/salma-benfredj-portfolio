@@ -1065,3 +1065,6 @@ body.theme-dark .pview{background:var(--night)}
 .calque--fixed{background:#f1ece3 url("assets/img/calque.jpg") center / cover no-repeat;animation:calqdrift 30s ease-in-out infinite alternate}
 .calque--fixed i,.calque--fixed::after{display:none}
 @keyframes calqdrift{0%{transform:scale(1.04) translate3d(0,0,0)}50%{transform:scale(1.12) translate3d(-2%,1.5%,0)}100%{transform:scale(1.06) translate3d(2%,-1.5%,0)}}
+/* portrait + figures follow APPROCHE closely */
+.manifesto{padding-top:4vh}
+@media (min-width:720px){.manifesto{margin-top:-22vh;position:relative;z-index:1}}

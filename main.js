@@ -336,7 +336,7 @@
     const p = reduce ? .75 : clamp(-r.top / Math.max(1, r.height - vh));
     const pre = clamp(r.top / vh);                       // still arriving → blurred, like the home page
     // 1 · letters come into focus · 2 · the O stretches into a pill that holds the text — APPR and CHE always stay in view
-    const e0 = smooth(0, .1, p), eA = smooth(.08, .55, p), eT = smooth(.45, .65, p), ex = smooth(.84, .98, p);
+    const e0 = smooth(0, .1, p), eA = smooth(.08, .55, p), eT = smooth(.45, .65, p), ex = smooth(0, 1, (vh - r.bottom) / (vh * .55));   // fades only while the released section scrolls away — no empty screen
     const W = apPin.clientWidth, H = apPin.clientHeight, phone = W < 720;
     // the lettering never changes size — only the O grows and pushes APPR left, CHE right
     const fs = phone ? W * .085 : Math.min(W * .068, 112);
