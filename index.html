@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salma Benfredj — Architecte</title>
+<meta name="description" content="Portfolio de Salma Benfredj, architecte (ENAU, Tunis). Une architecture sensible au paysage, au contexte et aux usages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='16' fill='%23f2eee6' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__grid"></div>
+  <svg class="loader__draw" viewBox="0 0 600 360" fill="none">
+    <!-- ground -->
+    <path class="ln" d="M20 320 H580"/>
+    <!-- main block -->
+    <path class="ln" d="M140 320 V150 H360 V320"/>
+    <!-- dome -->
+    <path class="ln" d="M190 150 Q250 70 310 150"/>
+    <path class="ln" d="M250 92 V70"/>
+    <!-- arched door -->
+    <path class="ln" d="M225 320 V250 Q250 220 275 250 V320"/>
+    <!-- windows -->
+    <path class="ln" d="M165 190 h30 v40 h-30 z"/>
+    <path class="ln" d="M305 190 h30 v40 h-30 z"/>
+    <!-- side wing -->
+    <path class="ln" d="M360 320 V220 H470 V320"/>
+    <path class="ln" d="M390 250 h50 v30 h-50 z"/>
+    <!-- slanted roof -->
+    <path class="ln" d="M350 220 L470 190 L490 220"/>
+    <!-- dimension lines -->
+    <path class="dim" d="M140 340 H470"/>
+    <path class="dim" d="M140 334 V346 M470 334 V346 M360 334 V346"/>
+    <path class="dim" d="M110 150 V320"/>
+    <path class="dim" d="M104 150 H116 M104 320 H116"/>
+    <!-- hatch -->
+    <path class="hatch" d="M30 320 l-10 12 M50 320 l-10 12 M70 320 l-10 12 M90 320 l-10 12 M110 320 l-10 12 M500 320 l-10 12 M520 320 l-10 12 M540 320 l-10 12 M560 320 l-10 12 M580 320 l-10 12"/>
+    <text class="dimtxt" x="300" y="356" text-anchor="middle">33.0</text>
+    <text class="dimtxt" x="98" y="240" text-anchor="middle" transform="rotate(-90 98 240)">17.0</text>
+  </svg>
+  <div class="loader__meta">
+    <span>ÉLÉVATION — ECH 1/100</span>
+    <span class="loader__count"><b id="loadCount">000</b>%</span>
+  </div>
+  <div class="loader__name">Salma Benfredj <i>— portfolio</i></div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__h"></div>
+  <div class="cursor__v"></div>
+  <div class="cursor__dot"></div>
+  <div class="cursor__ring"><span>Voir</span></div>
+  <div class="cursor__xy">X <b id="cx">0000</b> · Y <b id="cy">0000</b></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="nav__logo" aria-label="Accueil">
+    <span class="mono">SB</span>
+    <span class="nav__logo-txt">Salma Benfredj<small>Architecte</small></span>
+  </a>
+  <nav class="nav__links">
+    <a href="#projets" data-hover>Projets</a>
+    <a href="#distinctions" data-hover>Distinctions</a>
+    <a href="#carnets" data-hover>Carnets</a>
+    <a href="#parcours" data-hover>Parcours</a>
+    <a href="#contact" class="nav__cta" data-hover>Contact</a>
+  </nav>
+  <div class="nav__sheet"><span>PLANCHE</span> <b id="sheetNum">01</b>/<span>08</span></div>
+</header>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-sheet="01">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__coords mono-s">
+    <span>36°52′N 10°20′E</span>
+    <span>Sidi Bou Saïd — Tunis</span>
+  </div>
+
+  <h1 class="hero__title">
+    <span class="line"><span class="word">Salma</span></span>
+    <span class="line line--indent"><span class="word"><em>Benfredj</em></span></span>
+  </h1>
+
+  <div class="hero__frame" data-hover="Voir">
+    <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+    <div class="hero__slides">
+      <img src="assets/img/burkina-render.jpg" alt="Écolodge aux Dômes de Fabédougou" class="is-active">
+      <img src="assets/img/acropole-canopy.jpg" alt="Acropole habitée de Lella Khedija">
+      <img src="assets/img/hotel-room.jpg" alt="Hôtel de charme à Sidi Bou Saïd">
+      <img src="assets/img/habiter-interior.jpg" alt="Habiter la nature — intérieur">
+    </div>
+    <div class="hero__caption mono-s"><span id="heroCap">01 — Pays des Hommes Intègres</span><span>FIG.</span></div>
+  </div>
+
+  <div class="hero__bottom">
+    <p class="hero__lede reveal-up">
+      Architecte stagiaire &amp; étudiante en 6<sup>e</sup> année à l’ENAU.<br>
+      Une architecture <em>sensible au paysage</em>, au contexte et aux usages — du territoire au détail d’exécution.
+    </p>
+    <a href="#manifeste" class="hero__scroll mono-s" data-hover>
+      <span class="hero__scroll-line"></span> Coupe A—A · défiler
+    </a>
+  </div>
+  <div class="hero__dim" aria-hidden="true"><span></span><i class="mono-s">1/100</i><span></span></div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="manifeste" data-sheet="02">
+  <div class="sec-label mono-s"><span>02</span> Démarche</div>
+  <p class="manifesto__text split-scrub">
+    Ma démarche associe conception architecturale, durabilité et identité des lieux — afin de concevoir des espaces cohérents, ancrés dans leur environnement, où la matière, le relief et la lumière deviennent le support d’une expérience.
+  </p>
+  <div class="manifesto__row">
+    <figure class="manifesto__portrait reveal-img">
+      <img src="assets/img/portrait.jpg" alt="Portrait de Salma Benfredj" loading="lazy">
+      <figcaption class="mono-s">S. Benfredj — Tunis, 2026</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b data-count="6">0</b><span>années à l’ENAU<br>(2021 — présent)</span></div>
+      <div class="stat"><b data-count="5">0</b><span>agences d’architecture<br>en stage</span></div>
+      <div class="stat"><b data-count="4">0</b><span>projets majeurs<br>du territoire au détail</span></div>
+      <div class="stat"><b data-count="1">0</b><span>distinction internationale<br>AUA Africa 2025</span></div>
+    </div>
+    <p class="note hand">→ du croquis à l’exécution : APS, APD, EXE</p>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Paysage</span><i>✦</i><span>Contexte</span><i>✦</i><span>Usages</span><i>✦</i><span>Matière</span><i>✦</i><span>Lumière</span><i>✦</i><span>Territoire</span><i>✦</i>
+    <span>Paysage</span><i>✦</i><span>Contexte</span><i>✦</i><span>Usages</span><i>✦</i><span>Matière</span><i>✦</i><span>Lumière</span><i>✦</i><span>Territoire</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ PROJECT INDEX (horizontal) ============ -->
+<section class="index" id="projets" data-sheet="03">
+  <div class="index__pin">
+    <div class="index__head">
+      <div class="sec-label mono-s"><span>03</span> Projets sélectionnés</div>
+      <h2 class="big-title">Quatre<br><em>échelles</em></h2>
+      <p class="index__hint mono-s">Du territoire à la cellule ⟶</p>
+    </div>
+    <div class="index__track">
+      <a href="#p01" class="pcard" data-hover="Ouvrir">
+        <span class="pcard__num">01</span>
+        <div class="pcard__img"><img src="assets/img/domes.jpg" alt="" loading="lazy"></div>
+        <div class="pcard__meta"><h3>Pays des Hommes Intègres</h3><p class="mono-s">Écolodge · Burkina Faso</p></div>
+      </a>
+      <a href="#p02" class="pcard" data-hover="Ouvrir">
+        <span class="pcard__num">02</span>
+        <div class="pcard__img"><img src="assets/img/cave-room.jpg" alt="" loading="lazy"></div>
+        <div class="pcard__meta"><h3>Habiter la Nature</h3><p class="mono-s">Habitat collectif · Tunis</p></div>
+      </a>
+      <a href="#p03" class="pcard" data-hover="Ouvrir">
+        <span class="pcard__num">03</span>
+        <div class="pcard__img"><img src="assets/img/acropole-forest.jpg" alt="" loading="lazy"></div>
+        <div class="pcard__meta"><h3>L’Acropole habitée</h3><p class="mono-s">Mémoire · Lella Khedija</p></div>
+      </a>
+      <a href="#p04" class="pcard" data-hover="Ouvrir">
+        <span class="pcard__num">04</span>
+        <div class="pcard__img"><img src="assets/img/hotel-view.jpg" alt="" loading="lazy"></div>
+        <div class="pcard__meta"><h3>Hôtel de charme</h3><p class="mono-s">APS → EXE · Sidi Bou Saïd</p></div>
+      </a>
+      <div class="pcard pcard--end">
+        <p class="hand">et d’autres carnets,<br>croquis &amp; concours ↓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT 01 ============ -->
+<section class="project" id="p01" data-sheet="04">
+  <div class="project__hero">
+    <div class="project__bg parallax"><img src="assets/img/domes-wide.jpg" alt="Les Dômes de Fabédougou" loading="lazy"></div>
+    <div class="project__hero-inner">
+      <span class="project__num">01</span>
+      <h2 class="project__title split-lines">« Pays des<br><em>Hommes Intègres</em> »</h2>
+      <p class="mono-s">Conception d’un écolodge au Burkina Faso</p>
+    </div>
+  </div>
+
+  <div class="titleblock">
+    <div><span>Projet</span><b>Écolodge</b></div>
+    <div><span>Site</span><b>Dômes de Fabédougou, BF</b></div>
+    <div><span>Programme</span><b>Accueil · Restaurant · Spa · Hébergements</b></div>
+    <div><span>Outils</span><b>Maquette · SketchUp · Enscape</b></div>
+    <div><span>Planche</span><b>01 / 04</b></div>
+  </div>
+
+  <div class="project__intro">
+    <p class="lead split-scrub">Pensé comme une extension du territoire, cet écolodge accompagne le relief, capte les vues et met en scène les éléments du paysage — une succession d’espaces ouverts, ombragés ou cadrés.</p>
+    <p class="body">Le projet puise son origine dans les forces naturelles qui ont façonné les Dômes au fil du temps. À l’image de ces formations rocheuses, il se développe comme une <em>trace du temps</em> : un processus continu où matière, relief et lumière participent à une expérience immersive du site.</p>
+  </div>
+
+  <div class="gallery g-a">
+    <figure class="gi gi--wide reveal-img" data-lb><img src="assets/img/burkina-render.jpg" alt="Unité d’hébergement luxe — rendu" loading="lazy"><figcaption class="mono-s">Unité d’hébergement luxe — un refuge au cœur du paysage</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/model-burkina.jpg" alt="Maquette d’étude" loading="lazy"><figcaption class="mono-s">Maquette d’étude — carton &amp; luffa</figcaption></figure>
+    <figure class="gi gi--draw reveal-img" data-lb><img src="assets/img/burkina-plan.jpg" alt="Plan RDC" loading="lazy"><figcaption class="mono-s">Plan RDC — unité luxe</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/site-plan-burkina.jpg" alt="Plan masse" loading="lazy"><figcaption class="mono-s">Plan masse</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/model-site.jpg" alt="Maquette de site" loading="lazy"><figcaption class="mono-s">Implantation des volumes</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/burkina-interior.jpg" alt="Intérieur unité simple" loading="lazy"><figcaption class="mono-s">Unité simple — vues sur les horizons</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/burkina-facade.jpg" alt="Façade" loading="lazy"><figcaption class="mono-s">Matière minérale</figcaption></figure>
+    <figure class="gi gi--draw reveal-img" data-lb><img src="assets/img/temple-sketch.jpg" alt="Temple du temps, croquis" loading="lazy"><figcaption class="mono-s">Temple du Temps — contemplation nocturne des étoiles</figcaption></figure>
+    <figure class="gi gi--wide reveal-img" data-lb><img src="assets/img/jury-burkina.jpg" alt="Présentation du projet" loading="lazy"><figcaption class="mono-s">Rendu final &amp; jury</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ PROJECT 02 ============ -->
+<section class="project" id="p02" data-sheet="05">
+  <div class="project__hero">
+    <div class="project__bg parallax"><img src="assets/img/habiter-interior2.jpg" alt="Habiter la nature — intérieur" loading="lazy"></div>
+    <div class="project__hero-inner">
+      <span class="project__num">02</span>
+      <h2 class="project__title split-lines">Habiter<br><em>la Nature</em></h2>
+      <p class="mono-s">Habitations regroupées à dimension communautaire</p>
+    </div>
+  </div>
+
+  <div class="titleblock">
+    <div><span>Projet</span><b>Habitat collectif</b></div>
+    <div><span>Thème</span><b>Penser · Bâtir · Habiter</b></div>
+    <div><span>Typologie</span><b>Prototype S+1</b></div>
+    <div><span>Concept</span><b>Fusion — l’individu &amp; la communauté</b></div>
+    <div><span>Planche</span><b>02 / 04</b></div>
+  </div>
+
+  <div class="project__intro">
+    <p class="lead split-scrub">L’habitat est envisagé comme un espace d’épanouissement individuel et collectif, où l’architecture favorise à la fois le retrait, la contemplation et la rencontre.</p>
+    <p class="body">Le projet naît de volumes simples et autonomes. Leur rapprochement progressif génère des espaces de connexion qui transforment la géométrie initiale : du rectangle vers une forme plus <em>fluide et continue</em>, traduisant la rencontre, l’interaction et la communauté.</p>
+  </div>
+
+  <div class="morph" aria-hidden="true">
+    <svg viewBox="0 0 900 220" class="morph__svg">
+      <path id="morphPath" d="M60 60 H260 V160 H60 Z M330 60 H530 V160 H330 Z M600 60 H800 V160 H600 Z"/>
+    </svg>
+    <div class="morph__labels mono-s"><span>volumes autonomes</span><span>rapprochement</span><span>forme fluide</span></div>
+  </div>
+
+  <div class="gallery g-b">
+    <figure class="gi gi--draw gi--wide reveal-img" data-lb><img src="assets/img/habiter-plan.jpg" alt="Plan RDC" loading="lazy"><figcaption class="mono-s">Plan RDC</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/habiter-interior.jpg" alt="Intérieur" loading="lazy"><figcaption class="mono-s">Prototype d’habitation — intérieur</figcaption></figure>
+    <figure class="gi gi--draw reveal-img" data-lb><img src="assets/img/habiter-section.jpg" alt="Coupe" loading="lazy"><figcaption class="mono-s">Coupe C—C</figcaption></figure>
+    <figure class="gi gi--draw reveal-img" data-lb><img src="assets/img/habiter-proto.jpg" alt="Prototype S+1" loading="lazy"><figcaption class="mono-s">Prototype d’habitation en S+1</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/form-evolution.jpg" alt="De la forme à l'espace" loading="lazy"><figcaption class="mono-s">De la forme à l’espace — évolution volumétrique</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/habiter-jury.jpg" alt="Présentation" loading="lazy"><figcaption class="mono-s">Présentation au jury</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ PROJECT 03 (dark / red) ============ -->
+<section class="project project--dark" id="p03" data-sheet="06" data-theme="dark">
+  <div class="project__hero">
+    <div class="project__bg parallax"><img src="assets/img/acropole-hill.jpg" alt="Acropole habitée — vue du belvédère" loading="lazy"></div>
+    <div class="project__hero-inner">
+      <span class="project__num">03</span>
+      <h2 class="project__title split-lines">L’Acropole habitée<br><em>de Lella Khedija</em></h2>
+      <p class="mono-s">Vers une ontologie du territoire en devenir · Mémoire — Mention Très Bien · Juin 2026</p>
+    </div>
+  </div>
+
+  <div class="titleblock">
+    <div><span>Projet</span><b>Mémoire d’architecture</b></div>
+    <div><span>Site</span><b>Village thermal de Lella Khedija</b></div>
+    <div><span>Références</span><b>K. Lynch · G. Deleuze · R. Koolhaas</b></div>
+    <div><span>Distinction</span><b class="red">Mention Très Bien</b></div>
+    <div><span>Planche</span><b>03 / 04</b></div>
+  </div>
+
+  <div class="project__intro">
+    <p class="lead split-scrub">Moins un objet architectural qu’une condition territoriale : une manière d’habiter l’élévation, la mémoire et le paysage.</p>
+    <p class="body">Lella Khedija est abordée comme un territoire à la fois habité, fragmenté et porteur d’une logique acropolitaine latente, où le relief, l’eau thermale et les pratiques sociales constituent une structure d’analyse et de projet. Un ruban rouge relie quatre ancrages pour réactiver la lisibilité du village.</p>
+  </div>
+
+  <ol class="anchors">
+    <li><span class="mono-s">Ancrage 01</span><b>La Batha habitée</b><i>souk · café · collecte des eaux</i></li>
+    <li><span class="mono-s">Ancrage 02</span><b>Le Parcours habité</b><i>promenade suspendue</i></li>
+    <li><span class="mono-s">Ancrage 03</span><b>La Halte-charnière</b><i>entre deux quartiers</i></li>
+    <li><span class="mono-s">Ancrage 04</span><b>Le Belvédère de l’Acropole</b><i>vue sur le territoire</i></li>
+  </ol>
+
+  <div class="ribbon" aria-hidden="true">
+    <svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path id="ribbonPath" d="M0 110 C 150 20, 260 150, 400 80 S 650 10, 780 90 S 1020 150, 1200 40"/></svg>
+  </div>
+
+  <div class="gallery g-c">
+    <figure class="gi gi--wide reveal-img" data-lb><img src="assets/img/acropole-plan.jpg" alt="Plan masse" loading="lazy"><figcaption class="mono-s">Plan masse — le ruban des quatre ancrages</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/acropole-canopy.jpg" alt="Canopées rouges" loading="lazy"><figcaption class="mono-s">La Batha habitée — canopées</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/acropole-bridge.jpg" alt="Passerelle" loading="lazy"><figcaption class="mono-s">Le Parcours habité</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/acropole-pavilion.jpg" alt="Pavillon" loading="lazy"><figcaption class="mono-s">La Halte-charnière</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/acropole-roof.jpg" alt="Toiture" loading="lazy"><figcaption class="mono-s">Pavillon vitré</figcaption></figure>
+    <figure class="gi gi--wide reveal-img" data-lb><img src="assets/img/acropole-valley.jpg" alt="Vue de la vallée" loading="lazy"><figcaption class="mono-s">Vue d’ensemble — du village à la forêt</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/lella-village.jpg" alt="Village de Lella Khedija" loading="lazy"><figcaption class="mono-s">Le village fragmenté — état existant</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/acropole-canopy.jpg" alt="Canopées" loading="lazy" style="object-position:70% 50%"><figcaption class="mono-s">Ombre &amp; rencontre</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ PROJECT 04 ============ -->
+<section class="project" id="p04" data-sheet="07">
+  <div class="project__hero">
+    <div class="project__bg parallax"><img src="assets/img/hotel-suite.jpg" alt="Hôtel de charme — suite" loading="lazy"></div>
+    <div class="project__hero-inner">
+      <span class="project__num">04</span>
+      <h2 class="project__title split-lines">Hôtel de charme<br><em>à Sidi Bou Saïd</em></h2>
+      <p class="mono-s">De l’avant-projet sommaire à l’exécution</p>
+    </div>
+  </div>
+
+  <div class="titleblock">
+    <div><span>Projet</span><b>Hôtel de charme</b></div>
+    <div><span>Site</span><b>Sidi Bou Saïd, Tunis</b></div>
+    <div><span>Phases</span><b>APS · APD · EXE</b></div>
+    <div><span>Durée</span><b>1 année</b></div>
+    <div><span>Planche</span><b>04 / 04</b></div>
+  </div>
+
+  <div class="project__intro">
+    <p class="lead split-scrub">Confronté à de fortes contraintes réglementaires, topographiques et volumétriques, le projet a évolué par ajustements successifs — de la première hypothèse aux détails constructifs.</p>
+    <p class="body">Implanté dans le tissu sensible de Sidi Bou Saïd, l’hôtel concilie intégration contextuelle, qualité spatiale et exigences techniques. Cette démarche met en évidence la capacité à faire mûrir une intention architecturale tout au long du processus de projet.</p>
+  </div>
+
+  <div class="phases">
+    <div class="phases__line"><span></span></div>
+    <div class="phase"><b>APS</b><span class="mono-s">Avant-projet sommaire</span><p>Analyse des besoins, du site et du programme ; premières intentions.</p></div>
+    <div class="phase"><b>APD</b><span class="mono-s">Avant-projet détaillé</span><p>Organisation spatiale, choix des matériaux et solutions techniques.</p></div>
+    <div class="phase"><b>EXE</b><span class="mono-s">Exécution</span><p>Plans d’exécution, faux-plafonds, climatisation, escaliers, calepinage.</p></div>
+  </div>
+
+  <div class="gallery g-d">
+    <figure class="gi gi--tall reveal-img" data-lb><img src="assets/img/hotel-facade.jpg" alt="Façade" loading="lazy"><figcaption class="mono-s">Façade — rendu</figcaption></figure>
+    <figure class="gi gi--tall reveal-img" data-lb><img src="assets/img/hotel-elevation.jpg" alt="Élévation" loading="lazy"><figcaption class="mono-s">Élévation dans le site</figcaption></figure>
+    <figure class="gi gi--wide gi--draw reveal-img" data-lb><img src="assets/img/hotel-plans.jpg" alt="Plans d'exécution" loading="lazy"><figcaption class="mono-s">Plans RDC −3, −2, RDC — exécution</figcaption></figure>
+    <figure class="gi reveal-img" data-lb><img src="assets/img/hotel-room.jpg" alt="Chambre" loading="lazy"><figcaption class="mono-s">Chambre — vue sur le golfe</figcaption></figure>
+    <figure class="gi gi--draw reveal-img" data-lb><img src="assets/img/hotel-stair.jpg" alt="Détail escalier" loading="lazy"><figcaption class="mono-s">Coupe &amp; détail escalier — ECH 1/50</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ DISTINCTIONS ============ -->
+<section class="distinctions" id="distinctions" data-sheet="08">
+  <div class="sec-label mono-s"><span>05</span> Distinctions &amp; expériences</div>
+  <h2 class="big-title">Au-delà<br><em>de l’atelier</em></h2>
+
+  <ul class="dlist">
+    <li class="drow" data-img="assets/img/nomad-poster.jpg" data-hover="Voir">
+      <span class="drow__y mono-s">2025</span>
+      <span class="drow__t">AUA Africa Student Competition<small>Premier finaliste — Région Nord Afrique · « Nomad’s Land, maison en transit »</small></span>
+      <span class="drow__c mono-s">Concours</span>
+      <div class="drow__body">
+        <p>Un système d’abri adaptable, durable et rapidement déployable face aux situations de déplacement d’urgence en Afrique. Une unité pour huit personnes — tubes en fibre de carbone, toile en polyéthylène, plancher en drop-stitch.</p>
+        <div class="drow__imgs"><img src="assets/img/nomad.jpg" alt="" loading="lazy"><img src="assets/img/nomad-structure.jpg" alt="" loading="lazy"><img src="assets/img/nomad-charte.jpg" alt="" loading="lazy"></div>
+      </div>
+    </li>
+    <li class="drow" data-img="assets/img/carnet.jpg" data-hover="Voir">
+      <span class="drow__y mono-s">Voyage</span>
+      <span class="drow__t">Regards sur le territoire<small>Carnet de voyage Djerba — Matmata · ksour, troglodytes, vernaculaire</small></span>
+      <span class="drow__c mono-s">Carnet</span>
+      <div class="drow__body">
+        <p>Croquis, relevés et observations réalisés sur le terrain — une démarche d’analyse sensible du territoire, attentive aux relations entre architecture, climat, topographie et modes d’habiter.</p>
+        <div class="drow__imgs"><img src="assets/img/menzel.jpg" alt="" loading="lazy"><img src="assets/img/trip-1.jpg" alt="" loading="lazy"><img src="assets/img/trip-3.jpg" alt="" loading="lazy"></div>
+      </div>
+    </li>
+    <li class="drow" data-img="assets/img/carthage.jpg" data-hover="Voir">
+      <span class="drow__y mono-s">2025</span>
+      <span class="drow__t">Workshop « Patrimoine du Futur »<small>Médiation culturelle &amp; valorisation numérique — site archéologique de Carthage</small></span>
+      <span class="drow__c mono-s">Workshop</span>
+      <div class="drow__body">
+        <p>Supports de médiation, brochures, montages vidéo et immersion numérique sous TwinMotion, dans une démarche collaborative associant étudiants en architecture et élèves du primaire. Attestation de participation — équipe Port Punique.</p>
+        <div class="drow__imgs"><img src="assets/img/carthage.jpg" alt="" loading="lazy"></div>
+      </div>
+    </li>
+    <li class="drow" data-img="assets/img/sk-capital.jpg" data-hover="Voir">
+      <span class="drow__y mono-s">∞</span>
+      <span class="drow__t">Sketchbook<small>Croquis et recherches graphiques — le dessin comme outil d’observation</small></span>
+      <span class="drow__c mono-s">Dessin</span>
+      <div class="drow__body">
+        <p>Le dessin a toujours été une passion, mais également un outil d’analyse et de compréhension, permettant d’explorer les relations entre l’architecture, le paysage et le territoire.</p>
+        <div class="drow__imgs"><img src="assets/img/sk-ionic.jpg" alt="" loading="lazy"><img src="assets/img/sk-david.jpg" alt="" loading="lazy"><img src="assets/img/sk-pears.jpg" alt="" loading="lazy"></div>
+      </div>
+    </li>
+  </ul>
+  <div class="dpreview" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ============ CARNETS (drag strip) ============ -->
+<section class="carnets" id="carnets">
+  <div class="carnets__head">
+    <div class="sec-label mono-s"><span>06</span> Carnets</div>
+    <p class="hand">glisser pour feuilleter ⟷</p>
+  </div>
+  <div class="strip" data-hover="Glisser">
+    <div class="strip__track">
+      <figure><img src="assets/img/carnet.jpg" alt="Carnet de voyage" draggable="false"><figcaption class="mono-s">Djerba — Matmata</figcaption></figure>
+      <figure><img src="assets/img/moghzel.jpg" alt="Jemaa Moghzel" draggable="false"><figcaption class="mono-s">Jemaa Moghzel</figcaption></figure>
+      <figure class="v"><img src="assets/img/sk-ionic.jpg" alt="Chapiteau ionique" draggable="false"><figcaption class="mono-s">Ordre ionique</figcaption></figure>
+      <figure><img src="assets/img/louta.jpg" alt="Jemaa Louta" draggable="false"><figcaption class="mono-s">Jemaa Louta</figcaption></figure>
+      <figure class="v"><img src="assets/img/trip-2.jpg" alt="Architecture blanche" draggable="false"><figcaption class="mono-s">Djerba</figcaption></figure>
+      <figure><img src="assets/img/menzel.jpg" alt="Configuration d'un menzel" draggable="false"><figcaption class="mono-s">Configuration d’un menzel</figcaption></figure>
+      <figure class="v"><img src="assets/img/sk-david.jpg" alt="David" draggable="false"><figcaption class="mono-s">Étude — fusain</figcaption></figure>
+      <figure><img src="assets/img/nomad-sketch.jpg" alt="Croquis nomade" draggable="false"><figcaption class="mono-s">Nomad’s Land — esquisse</figcaption></figure>
+      <figure class="v"><img src="assets/img/trip-4.jpg" alt="Mur" draggable="false"><figcaption class="mono-s">Matière &amp; lumière</figcaption></figure>
+      <figure><img src="assets/img/sketch-drape.jpg" alt="Drapé" draggable="false"><figcaption class="mono-s">Drapé</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section class="parcours" id="parcours">
+  <div class="sec-label mono-s"><span>07</span> Parcours</div>
+  <div class="parcours__grid">
+    <div>
+      <h2 class="big-title">Expériences<br><em>&amp; formation</em></h2>
+      <div class="legend">
+        <h4 class="mono-s">Légende — outils</h4>
+        <ul>
+          <li><i class="sw sw-1"></i><b>Conception</b><span>AutoCAD · SketchUp · Revit</span></li>
+          <li><i class="sw sw-2"></i><b>Rendu</b><span>Enscape · TwinMotion</span></li>
+          <li><i class="sw sw-3"></i><b>Présentation</b><span>Photoshop · InDesign · Illustrator</span></li>
+          <li><i class="sw sw-4"></i><b>Prompt AI</b><span>Prome AI · Rave AI</span></li>
+          <li><i class="sw sw-5"></i><b>Langues</b><span>Arabe · Français · Anglais</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline__axis"><span></span></div>
+      <article class="tl"><time class="mono-s">Mai — Juin 2025</time><h3>SHAPER Architects</h3><p class="mono-s">Rajaa Ben Aissa · Architecte stagiaire</p><p>Traitement de façade sous SketchUp, rendu Enscape, puis détails d’exécution sur AutoCAD. Métrés de carrelage d’une villa, plans d’un vestiaire, suivi de chantier.</p></article>
+      <article class="tl"><time class="mono-s">Juin — Juil. 2024</time><h3>New Architectural Line</h3><p class="mono-s">Kais Hergli · Suivi de chantier</p><p>Suivi de l’avancement des travaux, observation et coordination des interventions techniques.</p></article>
+      <article class="tl"><time class="mono-s">Juillet 2023</time><h3>Utopia Architecture</h3><p class="mono-s">Hamdi Mrad · Architecte stagiaire</p><p>Plans et documents graphiques sur AutoCAD pour un dossier de permis de bâtir.</p></article>
+      <article class="tl"><time class="mono-s">Juin 2023</time><h3>Archange Architecture</h3><p class="mono-s">Nour Essaied Kilani · Architecte stagiaire</p><p>De l’esquisse aux détails d’exécution sous SketchUp ; modélisation Enscape et mise en page InDesign.</p></article>
+      <article class="tl"><time class="mono-s">Mars 2023</time><h3>Majore’N Architecture</h3><p class="mono-s">Nihel Hergli · Architecte stagiaire</p><p>Plans architecturaux, initiation à AutoCAD, modélisation 3D et visualisation sous SketchUp.</p></article>
+      <article class="tl tl--edu"><time class="mono-s">2021 — Présent</time><h3>ENAU</h3><p class="mono-s">École Nationale d’Architecture et d’Urbanisme de Tunis</p></article>
+      <article class="tl tl--edu"><time class="mono-s">2020 — 2021</time><h3>IPEIN</h3><p class="mono-s">Institut Préparatoire aux Études d’Ingénieurs de Nabeul</p></article>
+      <article class="tl tl--edu"><time class="mono-s">2020</time><h3>Lycée M. Boudhina, Hammamet</h3><p class="mono-s">Baccalauréat Mathématiques</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact__grid" aria-hidden="true"></div>
+  <div class="sec-label mono-s"><span>08</span> Contact</div>
+  <h2 class="contact__title split-lines">Dessinons<br><em>la suite.</em></h2>
+  <a href="mailto:bfsalma15@gmail.com" class="contact__mail magnetic" data-hover>bfsalma15@gmail.com <span>↗</span></a>
+  <div class="contact__links">
+    <a href="tel:+21695083134" data-hover><span class="mono-s">Téléphone</span>+216 95 083 134</a>
+    <a href="https://www.behance.net/salmabf" target="_blank" rel="noopener" data-hover><span class="mono-s">Behance</span>behance.net/salmabf ↗</a>
+    <a href="https://www.linkedin.com/in/salma-benfredj-494065167/" target="_blank" rel="noopener" data-hover><span class="mono-s">LinkedIn</span>salma-benfredj ↗</a>
+    <div><span class="mono-s">Atelier</span>Sidi Bou Saïd, Tunis</div>
+  </div>
+  <footer class="footer">
+    <div class="titleblock titleblock--foot">
+      <div><span>Auteur</span><b>Salma Benfredj</b></div>
+      <div><span>École</span><b>ENAU — Tunis</b></div>
+      <div><span>Édition</span><b>2021 — 2026</b></div>
+      <div><span>Échelle</span><b>1/1</b></div>
+      <div><a href="#top" class="totop" data-hover>Retour ↑</a></div>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close mono-s" aria-label="Fermer">Fermer ✕</button>
+  <img alt="">
+  <p class="lightbox__cap mono-s"></p>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
